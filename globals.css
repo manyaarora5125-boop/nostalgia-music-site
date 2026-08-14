@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------- */
+/* Design tokens — pulled from the lamplit farmhouse scene: parchment sky,
+   terracotta tile, shutter sage, and the one warm gold window-glow that
+   the whole player borrows its accent from. */
+/* ---------------------------------------------------------------------- */
+@theme {
+  --color-cream: #ede3c8;
+  --color-ink: #1f180f;
+  --color-terracotta: #b9673d;
+  --color-sage: #6e7f5c;
+  --color-gold: #e8b168;
+  --color-gold-soft: #f4cd8e;
+
+  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype",
+    "URW Palladio L", Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --shadow-glass: 0 16px 48px -12px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  --animate-vinyl-spin: vinyl-spin 8s linear infinite;
+  --animate-glow-pulse: glow-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-gold) 55%, transparent);
+  color: var(--color-ink);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Hero background — landscape scene by default, a separately-composed
+   portrait scene under a portrait orientation, never a stretched crop. */
+/* ---------------------------------------------------------------------- */
+.hero-bg {
+  background-image: url("/bg/scene-wide.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    background-image: url("/bg/scene-tall.png");
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Grain overlay — inline feTurbulence data URI, blended over the scene so
+   the whole page reads like a sun-faded photograph rather than a render. */
+/* ---------------------------------------------------------------------- */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+}
+
+/* Tabular numerals for the clock and the elapsed / duration readout. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect reduced-motion preferences everywhere, including the vinyl. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
